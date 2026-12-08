@@ -1,0 +1,83 @@
+// Avto salon ma'lumotlar modeli (SQLite)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // file:./dev.db
+}
+
+// Foydalanuvchilar (ro'yxatdan o'tish / kirish). Parol faqat bcrypt xesh ko'rinishida saqlanadi.
+model User {
+  id        Int      @id @default(autoincrement())
+  ism       String
+  email     String   @unique
+  parol     String // bcrypt xesh
+  rol       String   @default("USER") // USER | ADMIN
+  createdAt DateTime @default(now())
+
+  sevimlilar Sevimli[]
+  arizalar   Ariza[]
+}
+
+// Avtomobil brendlari (Chevrolet, BYD, Kia ...)
+model Brend {
+  id       Int       @id @default(autoincrement())
+  nom      String    @unique
+  davlat   String
+  mashinalar Mashina[]
+}
+
+// Mashinalar. Har bir mashina bitta brendga tegishli (1 -> N)
+model Mashina {
+  id       Int     @id @default(autoincrement())
+  nom      String
+  yil      Int
+  yoqilgi  String // Benzin | Gaz-benzin | Gibrid | Elektr
+  narx     Int // AQSH dollarida
+  rasm     String
+  brendId  Int
+  brend    Brend   @relation(fields: [brendId], references: [id])
+
+  texnik     Texnik[]
+  sevimlilar Sevimli[]
+  arizalar   Ariza[]
+
+  @@index([brendId])
+}
+
+// Texnik ko'rsatkichlar (Dvigatel, Quvvat ...). Mashina o'chsa, ular ham o'chadi
+model Texnik {
+  id        Int     @id @default(autoincrement())
+  nom       String
+  qiymat    String
+  mashinaId Int
+  mashina   Mashina @relation(fields: [mashinaId], references: [id], onDelete: Cascade)
+
+  @@index([mashinaId])
+}
+
+// Sevimlilar: User va Mashina o'rtasidagi ko'p-ko'pga (N <-> N) bog'lanish
+model Sevimli {
+  userId    Int
+  mashinaId Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mashina   Mashina  @relation(fields: [mashinaId], references: [id], onDelete: Cascade)
+
+  @@id([userId, mashinaId])
+}
+
+// Mijoz arizalari. userId va mashinaId ixtiyoriy (mehmon ham ariza qoldira oladi)
+model Ariza {
+  id        Int      @id @default(autoincrement())
+  ism       String
+  telefon   String
+  holat     String   @default("YANGI") // YANGI | KORILDI
+  createdAt DateTime @default(now())
+  userId    Int?
+  mashinaId Int?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  mashina   Mashina? @relation(fields: [mashinaId], references: [id], onDelete: SetNull)
+}

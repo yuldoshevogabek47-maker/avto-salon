@@ -1,0 +1,276 @@
+/* =====================================================
+       CSS — 1 va 2-amaliy ishdagi dizayn React loyihasiga moslashtirildi
+       ===================================================== */
+    * { box-sizing: border-box; }
+
+    :root {
+      --asosiy: #dc2626;
+      --asosiy-qora: #b91c1c;
+      --fon: #f8fafc;
+      --karta: #ffffff;
+      --matn: #0f172a;
+      --xira: #64748b;
+      --chiziq: #e2e8f0;
+      --soya: rgba(0, 0, 0, 0.08);
+    }
+    body.dark {
+      --fon: #0f172a;
+      --karta: #1e293b;
+      --matn: #e5e7eb;
+      --xira: #94a3b8;
+      --chiziq: #334155;
+      --soya: rgba(0, 0, 0, 0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--fon);
+      color: var(--matn);
+      transition: background 0.3s, color 0.3s;
+    }
+    .konteyner { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+    section { scroll-margin-top: 80px; }
+    img { max-width: 100%; }
+
+    /* ---------- Tugmalar ---------- */
+    .tugma {
+      display: inline-block;
+      padding: 12px 26px;
+      background: var(--asosiy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .tugma:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.45);
+      background: var(--asosiy-qora);
+    }
+
+    /* ---------- Header ---------- */
+    .header { background: #0f172a; color: #fff; padding: 10px 0; font-size: 14px; }
+    .header .konteyner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .header .logo { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+    .header .logo span { color: var(--asosiy); }
+    .header-aloqa { opacity: 0.85; }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--karta);
+      border-bottom: 1px solid var(--chiziq);
+      box-shadow: 0 2px 10px var(--soya);
+    }
+    .navbar .konteyner { display: flex; align-items: center; justify-content: space-between; min-height: 62px; }
+    .nav-royxat { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .nav-royxat a {
+      display: block; padding: 10px 14px; border-radius: 8px;
+      color: var(--matn); text-decoration: none; font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-royxat a:hover { background: var(--chiziq); }
+    .nav-royxat a.faol { background: var(--asosiy); color: #fff; }
+    .nav-ong { display: flex; gap: 10px; align-items: center; }
+    .tema-tugma {
+      padding: 9px 16px; border-radius: 20px; cursor: pointer;
+      border: 1px solid var(--chiziq); background: var(--fon); color: var(--matn);
+      font-size: 15px; font-weight: 600; transition: background 0.2s;
+    }
+    .tema-tugma:hover { background: var(--chiziq); }
+    .menyu-tugma {
+      display: none; font-size: 24px; background: none; border: none;
+      color: var(--matn); cursor: pointer;
+    }
+
+    /* ---------- Banner ---------- */
+    .banner {
+      background: linear-gradient(135deg, #1e293b 0%, #7f1d1d 100%);
+      color: #fff; padding: 70px 0;
+    }
+    body.dark .banner { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    .banner .konteyner { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+    .banner h1 { font-size: 44px; line-height: 1.15; margin: 0 0 16px; }
+    .banner p { font-size: 18px; opacity: 0.9; margin: 0 0 26px; }
+    .banner img { width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); }
+    body.dark .banner img { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
+
+    /* ---------- Bo'limlar ---------- */
+    .bolim { padding: 70px 0; }
+    .bolim.alohida { background: var(--karta); }
+    .bolim h2 { position: relative; text-align: center; margin: 0 0 40px; font-size: 32px; }
+    .bolim h2::after {
+      content: ""; display: block; width: 60px; height: 4px;
+      margin: 10px auto 0; background: var(--asosiy); border-radius: 2px;
+    }
+
+    /* ---------- Boshqaruv paneli ---------- */
+    .boshqaruv { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 28px; }
+    .boshqaruv input, .boshqaruv select {
+      padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 15px; background: var(--karta); color: var(--matn);
+    }
+    .boshqaruv input { flex: 1; min-width: 200px; }
+    .boshqaruv input:focus, .boshqaruv select:focus {
+      outline: none; border-color: var(--asosiy); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+    body.dark .boshqaruv input, body.dark .boshqaruv select { background: #1e293b; color: #e5e7eb; border-color: #334155; }
+    .soni { width: 100%; margin: 0; color: var(--xira); font-size: 14px; }
+
+    /* ---------- Mashina kartochkalari ---------- */
+    .karta-qator { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+    .karta {
+      position: relative; overflow: hidden; padding: 16px; text-align: center;
+      background: var(--karta); border: 1px solid var(--chiziq); border-radius: 16px;
+      box-shadow: 0 4px 14px var(--soya); transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .karta:hover { transform: translateY(-8px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18); }
+    .karta-rasm {
+      display: block; width: 100%; height: 160px; object-fit: cover;
+      border-radius: 10px; margin-bottom: 12px; transition: transform 0.4s;
+    }
+    .karta:hover .karta-rasm { transform: scale(1.05); }
+    .karta h3 { font-size: 20px; margin: 0 0 6px; }
+    .karta p { margin: 0 0 6px; color: var(--xira); line-height: 1.5; }
+    .yurak {
+      position: absolute; top: 24px; right: 24px; z-index: 2;
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.85); font-size: 18px; cursor: pointer;
+    }
+    .narx { font-size: 26px; margin: 10px 0 14px !important; color: var(--asosiy) !important; font-weight: 800; }
+
+    .texnik-blok { margin: 8px 0 4px; text-align: left; font-size: 14px; }
+    .texnik-blok summary { cursor: pointer; color: var(--asosiy); font-weight: bold; text-align: center; }
+    .texnik { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--chiziq); }
+    .texnik li { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px solid var(--chiziq); }
+    .texnik span { opacity: 0.75; }
+
+    .bosh-xabar { text-align: center; color: var(--xira); font-size: 18px; padding: 30px 0; }
+
+    /* ---------- Afzalliklar ---------- */
+    .afzallik-qator { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+    .afzallik {
+      padding: 28px 20px; text-align: center; background: var(--karta);
+      border: 1px solid var(--chiziq); border-radius: 16px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .afzallik:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12); }
+    .afzallik .ikon { font-size: 40px; }
+    .afzallik h3 { margin: 10px 0 6px; }
+    .afzallik p { margin: 0; color: var(--xira); }
+
+    /* ---------- Statistika ---------- */
+    .statistika { background: var(--asosiy); color: #fff; padding: 40px 0; }
+    .stat-qator { display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px; }
+    .stat-qator b { display: block; font-size: 40px; }
+    .stat-qator span { font-size: 15px; opacity: 0.9; }
+
+    /* ---------- Kredit kalkulyatori ---------- */
+    .kredit-quti { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .kredit-forma, .kredit-natija {
+      padding: 28px; background: var(--karta); border: 1px solid var(--chiziq);
+      border-radius: 16px; box-shadow: 0 4px 14px var(--soya);
+    }
+    .kredit-forma label { display: block; margin-bottom: 20px; font-weight: bold; }
+    .kredit-forma select {
+      display: block; width: 100%; margin-top: 8px; padding: 10px 12px;
+      border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px;
+      background: var(--karta); color: var(--matn);
+    }
+    body.dark .kredit-forma select { background: #0f172a; color: #e5e7eb; border-color: #334155; }
+    .kredit-forma input[type="range"] { display: block; width: 100%; margin-top: 10px; accent-color: var(--asosiy); }
+    .kredit-forma b { color: var(--asosiy); }
+    .kredit-natija { text-align: center; }
+    .kredit-natija h3 { margin: 6px 0 20px; font-size: 44px; color: var(--asosiy); }
+    .kredit-natija ul { list-style: none; padding: 0; margin: 0; text-align: left; }
+    .kredit-natija li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--chiziq); }
+
+    /* ---------- Ariza formasi ---------- */
+    .forma { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .forma input {
+      padding: 13px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px;
+      background: var(--karta); color: var(--matn); transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    body.dark .forma input { background: #1e293b; color: #e5e7eb; border-color: #334155; }
+    .forma input:focus { outline: none; border-color: var(--asosiy); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25); }
+    .forma-xabar { margin: 0; min-height: 22px; text-align: center; font-weight: bold; }
+    .forma-xabar.xato { color: #dc2626; }
+    .forma-xabar.muvaffaqiyat { color: #16a34a; }
+
+    /* ---------- Footer ---------- */
+    .footer { background: #0f172a; color: #cbd5e1; padding: 36px 0 20px; }
+    .footer .konteyner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer h4 { color: #fff; margin: 0 0 10px; }
+    .footer p { margin: 4px 0; }
+    .footer-past { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid #334155; font-size: 14px; }
+
+    /* ---------- Back to Top ---------- */
+    .tepaga-tugma {
+      position: fixed; right: 24px; bottom: 24px; z-index: 100;
+      width: 48px; height: 48px; border: none; border-radius: 50%;
+      background: var(--asosiy); color: #fff; font-size: 24px; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      opacity: 0; visibility: hidden; transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    }
+    .tepaga-tugma.korinadi { opacity: 1; visibility: visible; transform: translateY(0); }
+    .tepaga-tugma:hover { background: var(--asosiy-qora); }
+
+    /* ---------- Moslashuvchanlik ---------- */
+    @media (max-width: 800px) {
+      .menyu-tugma { display: block; }
+      .nav-royxat {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; background: var(--karta);
+        border-bottom: 1px solid var(--chiziq); padding: 10px 16px;
+      }
+      .nav-royxat.ochiq { display: flex; }
+      .navbar .konteyner { position: relative; }
+      .banner .konteyner { grid-template-columns: 1fr; }
+      .banner h1 { font-size: 30px; }
+      .banner { padding: 40px 0; }
+      .kredit-quti { grid-template-columns: 1fr; }
+    }
+
+/* =====================================================
+   4-amaliy ish: autentifikatsiya, profil, admin
+   ===================================================== */
+.nav-ong a.tema-tugma { text-decoration: none; display: inline-block; }
+.royxat-tugma { background: var(--asosiy) !important; color: #fff !important; border-color: var(--asosiy) !important; }
+.royxat-tugma:hover { background: var(--asosiy-qora) !important; }
+.salom { font-weight: 600; font-size: 14px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.forma select, .forma textarea {
+  padding: 13px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px;
+  background: var(--karta); color: var(--matn); font-family: inherit;
+}
+body.dark .forma select, body.dark .forma textarea { background: #1e293b; color: #e5e7eb; border-color: #334155; }
+.forma textarea:focus, .forma select:focus { outline: none; border-color: var(--asosiy); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25); }
+.tugma:disabled { opacity: 0.6; cursor: wait; transform: none; box-shadow: none; }
+.forma-pastki { text-align: center; margin: 0; color: var(--xira); }
+.forma-pastki a { color: var(--asosiy); font-weight: bold; }
+
+.bosh-sahifa { text-align: center; }
+.profil-quti { max-width: 520px; margin: 0 auto 30px; padding: 20px 26px; background: var(--karta); border: 1px solid var(--chiziq); border-radius: 16px; }
+.profil-quti p { margin: 8px 0; }
+.kichik-sarlavha { margin: 36px 0 18px; font-size: 22px; }
+
+.tablar { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+.faol-tab { background: var(--asosiy) !important; color: #fff !important; border-color: var(--asosiy) !important; }
+.jadval-orash { overflow-x: auto; margin-top: 18px; }
+.jadval { width: 100%; border-collapse: collapse; background: var(--karta); border: 1px solid var(--chiziq); border-radius: 12px; }
+.jadval th, .jadval td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--chiziq); font-size: 14px; white-space: nowrap; }
+.jadval th { background: var(--fon); }
+.kichik-tugma { padding: 6px 12px; border: 1px solid var(--chiziq); border-radius: 6px; background: var(--fon); color: var(--matn); cursor: pointer; font-size: 13px; }
+.kichik-tugma:hover { background: var(--chiziq); }
+.kichik-tugma.xavfli { color: #dc2626; border-color: #dc2626; }
+.amallar { display: flex; gap: 6px; }
+.admin-forma { max-width: 620px; margin-bottom: 30px; }
+.admin-forma h3 { margin: 0; }
+@media (max-width: 800px) { .nav-ong { flex-wrap: wrap; justify-content: flex-end; } .salom { display: none; } }
